@@ -122,6 +122,9 @@
 
 class ninja
 {
+#ifdef WINDNINJA_SOLVER_RESEARCH
+    friend class SolverResearchAccess;
+#endif
 public:
     ninja();
     virtual ~ninja();

@@ -1,0 +1,85 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "dev",
+      "displayName": "Linux development (GUI, CLI, core solver)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_TESTING": "ON",
+        "NINJA_GUI": "ON",
+        "NINJA_CLI": "ON",
+        "NINJAFOAM": "OFF",
+        "PHONE_HOME_QUERIES": "OFF",
+        "DISABLE_THREDDS_UPDATE": "ON",
+        "RUN_SLOW_TESTS": "OFF",
+        "RUN_CFG_TESTS": "OFF"
+      }
+    },
+    {
+      "name": "research-cpu",
+      "inherits": "dev",
+      "displayName": "CPU solver research (Release)",
+      "binaryDir": "${sourceDir}/build/research-cpu",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "NINJA_GUI": "OFF",
+        "BUILD_SOLVER_RESEARCH": "ON",
+        "OPENMP_SUPPORT": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "dev",
+      "configurePreset": "dev"
+    },
+    {
+      "name": "research-cpu",
+      "configurePreset": "research-cpu"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "dev",
+      "configurePreset": "dev",
+      "environment": {
+        "WINDNINJA_DATA": "${sourceDir}/data"
+      },
+      "filter": {
+        "exclude": {
+          "name": "^nomads_"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "timeout": 60
+      }
+    },
+    {
+      "name": "research-cpu",
+      "configurePreset": "research-cpu",
+      "environment": {
+        "WINDNINJA_DATA": "${sourceDir}/data"
+      },
+      "filter": {
+        "exclude": {
+          "name": "^nomads_"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "timeout": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "threads": [1, 4],
+  "repeats": 5,
+  "solution_relative_l2_limit": 0.000001,
+  "solution_scaled_max_limit": 0.000001,
+  "wind_absolute_limit_mps": 0.011,
+  "minimum_speedup": 1.05,
+  "maximum_case_regression": 1.05,
+  "cases": [
+    {"name": "missoula-coarse", "terrain": "missoula_valley.tif", "mesh": "coarse", "direction": 270},
+    {"name": "missoula-medium", "terrain": "missoula_valley.tif", "mesh": "medium", "direction": 225},
+    {"name": "mackay-medium", "terrain": "mackay_small.tif", "mesh": "medium", "direction": 315}
+  ]
+}

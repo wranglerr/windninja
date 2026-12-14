@@ -93,78 +93,78 @@ endif(TEST_API)
 
 # contain Test Suite
 add_test(test_contain_point
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=contain/points )
+         test_main --run_test=contain/points )
 add_test(test_contain_polygon
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=contain/polygon )
+         test_main --run_test=contain/polygon )
 add_test(test_contain_polygon2
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=contain/polygon2 )
+         test_main --run_test=contain/polygon2 )
 
 # grid_interp Test Suite
 add_test(test_grid_interp_order
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=grid_interp/order )
+         test_main --run_test=grid_interp/order )
 
 # array2d Test Suite
 add_test(test_array2d_constructor
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=array2d/constructor )
+         test_main --run_test=array2d/constructor )
 
 # timezone Test Suite
 add_test(test_timezone_boise
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=timezones/boise )
+         test_main --run_test=timezones/boise )
 
 # init Test Suite
 add_test(test_init_gdal
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=init/gdal )
+         test_main --run_test=init/gdal )
 
 # buffer_grid Test Suite
 add_test(test_buffer_grid_init
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=buffer_grid/init_and_set)
+         test_main --run_test=buffer_grid/init_and_set)
 
 # ninjaUnits Test Suite
 add_test(test_ninja_units
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=base_units/length_to_base_units)
+         test_main --run_test=base_units/length_to_base_units)
 
 # gdal_util
 add_test(test_gdal_util_center
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gdal_util/center)
+         test_main --run_test=gdal_util/center)
 
 # landfireclient Test Suite - still experimental
 if(WITH_LCP_CLIENT)
     add_test(test_landfireclient_extract
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=landfireclient/unzip)
+             test_main --run_test=landfireclient/unzip)
 endif(WITH_LCP_CLIENT)
 
 # input_points Test Suite
 if(NOT NINJA_GUI)
     # This test doesn't work
     #add_test(test_input_points_mackay
-    #         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=input_points/mackay )
+    #         test_main --run_test=input_points/mackay )
 endif(NOT NINJA_GUI)
 
 if(NINJA_GDAL_OUTPUT)
 add_test(test_gdal_output_shapefile
-    ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gdal_output/shapefile)
+    test_main --run_test=gdal_output/shapefile)
 
 add_test(test_gdal_output_write_arrow
-    ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gdal_output/write_arrow)
+    test_main --run_test=gdal_output/write_arrow)
 
 add_test(test_gdal_output_arrow_west
-    ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gdal_output/arrow_west)
+    test_main --run_test=gdal_output/arrow_west)
 
 add_test(test_gdal_output_kml
-    ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gdal_output/kml)
+    test_main --run_test=gdal_output/kml)
 
 add_test(test_gdal_output_kmz
-    ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gdal_output/kmz)
+    test_main --run_test=gdal_output/kmz)
 
 add_test(test_gdal_output_kmz_color
-    ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gdal_output/kmz_color)
+    test_main --run_test=gdal_output/kmz_color)
 endif(NINJA_GDAL_OUTPUT)
 
 add_test(test_utm_boise
-    ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utm/boise)
+    test_main --run_test=utm/boise)
 
 add_test(test_utm_adelaide
-    ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utm/adelaide)
+    test_main --run_test=utm/adelaide)
 
 # ******************************************************************************
 # Slow test section
@@ -174,136 +174,136 @@ if(RUN_SLOW_TESTS)
     # FIXME: Disable due to compilation issues.
     if(NOT WIN32)
         add_test(test_srtm_us_box
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=srtm/us_box )
+                 test_main --run_test=srtm/us_box )
         add_test(test_srtm_world_pt
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=srtm/world_point )
+                 test_main --run_test=srtm/world_point )
         #add_test(test_srtm_gdal
-        #         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=srtm/gdal )
+        #         test_main --run_test=srtm/gdal )
 
         #gmted Test Suite
         if(ENABLE_GMTED)
             add_test(test_gmted_us
-                     ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gmted/us )
+                     test_main --run_test=gmted/us )
             add_test(test_gmted_world
-                     ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gmted/world )
+                     test_main --run_test=gmted/world )
         endif(ENABLE_GMTED)
         add_test(test_gdal_fetch_us_box
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=gdal_fetch/us_box )
+                 test_main --run_test=gdal_fetch/us_box )
     endif(NOT WIN32)
 
     if(WITH_LCP_CLIENT)
         add_test(test_landfireclient_download_conus
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=landfireclient/mackay )
+                 test_main --run_test=landfireclient/mackay )
         add_test(test_landfireclient_download_alaska
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=landfireclient/alaska )
+                 test_main --run_test=landfireclient/alaska )
         add_test(test_landfireclient_download_alaska_bad_geom
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=landfireclient/alaska_bad_geom)
+                 test_main --run_test=landfireclient/alaska_bad_geom)
         add_test(test_landfireclient_download_alaska_out
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=landfireclient/alaska_out)
+                 test_main --run_test=landfireclient/alaska_out)
         add_test(test_landfireclient_download_hawaii
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=landfireclient/hawaii )
+                 test_main --run_test=landfireclient/hawaii )
     endif(WITH_LCP_CLIENT)
 endif(RUN_SLOW_TESTS)
 if(WITH_NOMADS_SUPPORT)
     add_test(nomads_nam_conus_3_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay nam_conus 3 4 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay nam_conus 3 4 0 zip)
     add_test(nomads_nam_conus_0_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay nam_conus 0 1 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay nam_conus 0 1 0 zip)
     add_test(nomads_rap_mackay_18_limit_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay rap_conus 18 19 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay rap_conus 18 19 0 zip)
     add_test(nomads_rap_north_america_1_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay rap_north_america 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay rap_north_america 1 2 0 zip)
     add_test(nomads_nam_north_america_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay nam_north_america 1 1 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay nam_north_america 1 1 0 zip)
     add_test(nomads_rap_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay rap_conus 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay rap_conus 1 2 0 zip)
     add_test(nomads_gfs_mackay_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay gfs_global 1 1 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay gfs_global 1 1 0 zip)
     add_test(nomads_gfs_alaska_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 alaska gfs_global 1 1 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 alaska gfs_global 1 1 0 zip)
     add_test(nomads_gfs_africa_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 africa gfs_global 1 1 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 africa gfs_global 1 1 0 zip)
     add_test(nomads_gfs_south_america_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 south_america gfs_global 1 1 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 south_america gfs_global 1 1 0 zip)
     add_test(nomads_gfs_mackay_large_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay_large gfs_global 12 5 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay_large gfs_global 12 5 0 zip)
     add_test(nomads_nam_alaska_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 alaska nam_alaska 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 alaska nam_alaska 1 2 0 zip)
     add_test(nomads_hires_arw_conus_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay hires_arw_conus 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay hires_arw_conus 1 2 0 zip)
     add_test(nomads_hires_fv3_conus_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay hires_fv3_conus 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay hires_fv3_conus 1 2 0 zip)
     add_test(nomads_hires_arw_ak_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay hires_arw_alaska 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay hires_arw_alaska 1 2 0 zip)
     add_test(nomads_hires_fv3_ak_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay hires_fv3_alaska 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay hires_fv3_alaska 1 2 0 zip)
     add_test(nomads_hrrr_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay hrrr_conus 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay hrrr_conus 1 2 0 zip)
     add_test(nomads_hrrr_ak_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 alaska hrrr_alaska 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 alaska hrrr_alaska 1 2 0 zip)
     add_test(nomads_hrrr_15_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay hrrr_conus 15 16 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay hrrr_conus 15 16 0 zip)
     add_test(nomads_hrrr_ext_1_hour_zip
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay hrrr_conus_ext 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 mackay hrrr_conus_ext 1 2 0 zip)
     add_test(nomads_buffer_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 small gfs_global 1 2 0 zip)
+             test_main --run_test=simplenomadsclient/download_1 small gfs_global 1 2 0 zip)
     if(NOMADS_EXPER_FORECASTS)
         add_test(nomads_nam_nest_conus_1_hour_zip
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay nam_nest_conus 1 2 0 zip)
+                 test_main --run_test=simplenomadsclient/download_1 mackay nam_nest_conus 1 2 0 zip)
         add_test(nomads_nest_conus_1_hour_zip
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay nam_nest_conus 1 2 0 zip)
+                 test_main --run_test=simplenomadsclient/download_1 mackay nam_nest_conus 1 2 0 zip)
         add_test(nomads_nest_alaska_1_hour_zip
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay nam_nest_alaska 1 2 0 zip)
+                 test_main --run_test=simplenomadsclient/download_1 mackay nam_nest_alaska 1 2 0 zip)
         add_test(nomads_nam_narre_1_hour_zip
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay narre 1 2 0 zip)
+                 test_main --run_test=simplenomadsclient/download_1 mackay narre 1 2 0 zip)
     endif(NOMADS_EXPER_FORECASTS)
     if(NOMADS_RTMA)
         add_test(nomads_rtma_conus_1_hour_zip
-                 ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/download_1 mackay rtma_conus 1 1 0 zip)
+                 test_main --run_test=simplenomadsclient/download_1 mackay rtma_conus 1 1 0 zip)
     endif(NOMADS_RTMA)
     # UTC
     add_test(utc_create_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/create_1)
+             test_main --run_test=utc/create_1)
     add_test(utc_add_hours_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/add_hours_1)
+             test_main --run_test=utc/add_hours_1)
     add_test(utc_add_hours_2
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/add_hours_2)
+             test_main --run_test=utc/add_hours_2)
     add_test(utc_add_hours_3
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/add_hours_3)
+             test_main --run_test=utc/add_hours_3)
     add_test(utc_add_hours_4
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/add_hours_4)
+             test_main --run_test=utc/add_hours_4)
     add_test(utc_add_hours_5
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/add_hours_5)
+             test_main --run_test=utc/add_hours_5)
     add_test(utc_add_hours_6
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/add_hours_6)
+             test_main --run_test=utc/add_hours_6)
     add_test(utc_add_hours_7
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/add_hours_7)
+             test_main --run_test=utc/add_hours_7)
     add_test(utc_add_hours_8
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/add_hours_8)
+             test_main --run_test=utc/add_hours_8)
     add_test(utc_add_hours_9
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/add_hours_9)
+             test_main --run_test=utc/add_hours_9)
     add_test(utc_now_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/now_1)
+             test_main --run_test=utc/now_1)
     add_test(utc_compare_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/compare_1)
+             test_main --run_test=utc/compare_1)
     add_test(utc_compare_2
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/compare_2)
+             test_main --run_test=utc/compare_2)
     add_test(utc_compare_3
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/compare_3)
+             test_main --run_test=utc/compare_3)
     add_test(utc_timet_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/from_timet_1)
+             test_main --run_test=utc/from_timet_1)
     add_test(utc_iso_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/from_iso_1)
+             test_main --run_test=utc/from_iso_1)
     add_test(utc_iso_invalid_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/from_iso_invalid_1)
+             test_main --run_test=utc/from_iso_invalid_1)
     add_test(utc_strftime_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/strftime_1)
+             test_main --run_test=utc/strftime_1)
     add_test(utc_copy_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/copy_1)
+             test_main --run_test=utc/copy_1)
     add_test(utc_copy_2
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=utc/copy_2)
+             test_main --run_test=utc/copy_2)
     add_test(form_name_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=simplenomadsclient/form_name_1)
+             test_main --run_test=simplenomadsclient/form_name_1)
 
     set_tests_properties(
         nomads_nam_conus_3_hour_zip
@@ -320,21 +320,21 @@ endif(WITH_NOMADS_SUPPORT)
 
 if(NINJAFOAM)
     #add_test(sample_cloud_1
-    #         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=ninjafoam/sample_cloud_1)
+    #         test_main --run_test=ninjafoam/sample_cloud_1)
     add_test(stl_1
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=stl/stl_1)
+             test_main --run_test=stl/stl_1)
     add_test(stl_2
-             ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=stl/stl_2)
+             test_main --run_test=stl/stl_2)
 endif(NINJAFOAM)
 
 add_test(rmtree_1
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=rmtree/rmtree_1)
+         test_main --run_test=rmtree/rmtree_1)
 add_test(rmtree_sym_1
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=rmtree/rmtree_sym_1)
+         test_main --run_test=rmtree/rmtree_sym_1)
 add_test(rmtree_sym_2
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=rmtree/rmtree_sym_2)
+         test_main --run_test=rmtree/rmtree_sym_2)
 add_test(rmtree_sym_3
-         ${EXECUTABLE_OUTPUT_PATH}/test_main --run_test=rmtree/rmtree_sym_3)
+         test_main --run_test=rmtree/rmtree_sym_3)
 if(RUN_CFG_TESTS)
     message(STATUS "Generating cli tests...")
     file(GLOB cfgtests ${PROJECT_SOURCE_DIR}/autotest/config/pass/*.cfg)

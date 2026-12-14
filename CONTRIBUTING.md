@@ -17,6 +17,40 @@ https://github.com/firelab/windninja/wiki
 
 ## Development Guidelines
 
+### Linux development build (Arch / Omarchy)
+
+Install the build dependencies (on Omarchy, `omarchy pkg add` can replace
+`sudo pacman -S --needed`):
+
+```bash
+sudo pacman -S --needed base-devel cmake boost gdal netcdf shapelib qt6-base qt6-webengine qt6-webchannel qt6-positioning qt6-serialport
+```
+
+From the repository root, using CMake 3.21 or newer:
+
+```bash
+cmake --preset dev
+cmake --build --preset dev --parallel 8
+ctest --preset dev
+export WINDNINJA_DATA="$PWD/data"
+./debug/src/gui/WindNinja
+# Or use the command-line application:
+./debug/src/cli/WindNinja_cli --help
+```
+
+The `dev` preset builds the GUI, CLI, and core solver with debug symbols and
+exports `debug/compile_commands.json` for editor tooling. It disables the optional
+OpenFOAM solver and startup phone-home/THREDDS update requests. OpenFOAM requires
+a separate runtime setup before enabling `NINJAFOAM`.
+
+The test preset runs local tests; NOMADS download tests, slow tests, and CLI
+configuration integration tests are excluded. Build artifacts stay in the ignored
+`debug/` directory. Existing compiler warnings are still displayed.
+
+For repeatable solver performance experiments and the separate GPU prototype, see
+[research/README.md](research/README.md). Performance comparisons use the Release
+`research-cpu` preset, not the Debug `dev` preset.
+
 ### Code Style
 - Follow the existing code style and formatting conventions
 - Use meaningful variable and function names

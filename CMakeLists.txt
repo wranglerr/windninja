@@ -372,7 +372,14 @@ if(NINJA_GDAL_OUTPUT)
 endif()
 
 # Recurse into subdirectories
+option(BUILD_SOLVER_RESEARCH "Build solver replay benchmark and enable fixture capture" OFF)
+if(BUILD_SOLVER_RESEARCH)
+    add_compile_definitions(WINDNINJA_SOLVER_RESEARCH)
+endif()
 add_subdirectory(src)
+if(BUILD_SOLVER_RESEARCH)
+    add_subdirectory(research/solver)
+endif()
 
 if(BUILD_TESTING)
     add_definitions(-DNINJA_BUILD_TESTING)

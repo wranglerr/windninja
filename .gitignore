@@ -29,6 +29,9 @@
 
 # Build folder
 debug*
+/build/
+/research/results/
+__pycache__/
 
 # Doxygen
 doxy.tag
